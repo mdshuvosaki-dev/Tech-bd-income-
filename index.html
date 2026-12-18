@@ -1026,9 +1026,10 @@ function viewAds(){
         <div class="field"><label>REWARD (BDT)</label><input id="ad_r" type="number" step="0.01" value="0.02"></div>
         <div class="field"><label>SECONDS</label><input id="ad_s" type="number" value="13"></div>
         <div class="field"><label>AD NETWORK</label>
-          <select id="ad_n"><option value="taddy">📣 Taddy (taddy.pro)</option><option value="link">🔗 Direct Link</option></select>
+          <select id="ad_n"><option value="taddy">📣 Taddy (taddy.pro)</option><option value="adsgram">🎯 Adsgram (adsgram.ai)</option><option value="link">🔗 Direct Link</option></select>
         </div>
         <div class="field"><label>TADDY PUB ID (Taddy এর জন্য)</label><input id="ad_w" value="d52908775fd0f216c33e24a730d4c9b5" placeholder="Public ID"></div>
+        <div class="field"><label>ADSGRAM BLOCK ID (Adsgram এর জন্য)</label><input id="ad_b" placeholder="যেমন: 12345 বা int-12345"></div>
         <div class="field"><label>URL (Direct Link এর জন্য)</label><input id="ad_u" placeholder="https://..."></div>
         <div class="field"><label>STATUS</label>
           <select id="ad_a"><option value="true">Active</option><option value="false">Inactive</option></select>
@@ -1045,7 +1046,7 @@ function viewAds(){
             <tr>
               <td><b>${esc(a.title || '—')}</b></td>
               <td>৳${(+a.reward||0).toFixed(2)}</td>
-              <td>${a.seconds || 10}s</td><td><span class="chip ${a.net==='taddy'?'blue':''}">${a.net==='taddy'?'Taddy':'Link'}</span></td>
+              <td>${a.seconds || 10}s</td><td><span class="chip ${a.net==='link'?'':'blue'}">${a.net==='taddy'?'Taddy':(a.net==='adsgram'?'Adsgram':'Link')}</span></td>
               <td>${a.active !== false ? '<span class="badge ok">Active</span>' : '<span class="badge rej">Off</span>'}</td>
               <td class="row-act">
                 <button class="btn sm ghost" onclick="toggleActive('ads','${a.id}',${a.active===false})">${a.active===false?'Enable':'Disable'}</button>
@@ -1068,9 +1069,11 @@ async function addAd(){
   const active  = $('ad_a').value === 'true';
   if (!title) return toast('Title দরকার', 'err');
   if (net === 'taddy' && !/^[A-Za-z0-9]{8,64}$/.test(wid)) return toast('Taddy এর জন্য সঠিক Pub ID দিন', 'err');
+  const bid = $('ad_b').value.trim();
+  if (net === 'adsgram' && !/^(int-|task-)?[0-9]{1,12}$/.test(bid)) return toast('Adsgram এর জন্য সঠিক Block ID দিন (যেমন 12345 বা int-12345)', 'err');
   if (net === 'link' && !/^https?:\/\//i.test(url)) return toast('Direct Link এর জন্য সঠিক URL দিন', 'err');
   try{
-    await addDoc('ads', { title, reward, seconds, url, net, pid: net === 'taddy' ? wid : '', active, order: Date.now() });
+    await addDoc('ads', { title, reward, seconds, url, net, pid: net === 'taddy' ? wid : (net === 'adsgram' ? bid : ''), active, order: Date.now() });
     toast('Ad যোগ হয়েছে ✅');
     await refreshAll(); go('ads');
   }catch(e){ toast('ব্যর্থ: '+e.message, 'err'); }
