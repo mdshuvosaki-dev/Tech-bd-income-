@@ -1004,7 +1004,8 @@ async function saveBot(){
   try{
     await db.collection('private').doc('bot').set({ channelId: ch, botUsername: un, proofChannel: pc, ...(pc !== String((TGE.cfg && TGE.cfg.proofChannel) || '') ? { proofPinned: false } : {}), ...(t ? { token: t } : {}) }, { merge:true });
     await db.collection('settings').doc('app').set({ botUsername: un, proofChannelUrl: pu }, { merge:true });
-    $('bt_tok').value = ''; toast('সেভ হয়েছে, বট চালু হচ্ছে…'); await tgBoot();
+if (t){ TGE.off = 0; try{ localStorage.removeItem('tge_off'); }catch(e){} }
+$('bt_tok').value = ''; toast('সেভ হয়েছে, বট চালু হচ্ছে…'); await tgBoot();
     setTimeout(() => go('settings'), 1500);
   }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
 }
