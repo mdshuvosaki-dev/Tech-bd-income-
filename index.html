@@ -3180,40 +3180,64 @@ async function vvUploadVideo(){
     await refreshAll(); go('vipvideo');
   }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
 }
-/* ===== নতুন ভিডিওর নোটিফিকেশন → সব বট ইউজারের ইনবক্সে ===== */
+/* ===== নতুন ভিডিওর নোটিফিকেশন → সব বট ইউজারের ইনবক্সে (ছবি + টাইটেল + ২টি বাটন) ===== */
+const VV_HOWTO_URL = 'https://t.imem.me/mmjhbvj/16?inv=yzNCuOaeVLmp9QWj'; // "ভিডিও দেখার নিয়ম" বাটনের লিংক (বদলাতে চাইলে এখানে)
+const VV_MSG_TTL_HOURS = 12; // কত ঘন্টা পর বটের ইনবক্স থেকে মেসেজ মুছবে
+let VV_SWEEPING = false;
+async function vvSweepMsgs(){
+  if (VV_SWEEPING || !TGE.tok) return;
+  VV_SWEEPING = true;
+  try{
+    const snap = await db.collection('botMsgs').where('deleteAt', '<=', Date.now()).limit(5).get();
+    for (const d of snap.docs){
+      for (const it of (d.data().items || [])){
+        const [chat, mid] = it.split(':');
+        try{ await tgApi('deleteMessage', { chat_id: chat, message_id: +mid }); }
+        catch(e){ if (e.code === 429){ await sleep(((e.retry || 2) + 1) * 1000); try{ await tgApi('deleteMessage', { chat_id: chat, message_id: +mid }); }catch(_){} } }
+        await sleep(40);
+      }
+      await d.ref.delete();
+    }
+  }catch(e){ console.warn('sweep:', e.message); }
+  VV_SWEEPING = false;
+}
+setInterval(vvSweepMsgs, 5 * 60 * 1000); setTimeout(vvSweepMsgs, 15000);
 async function vvNotifyBot(name, image_url, vid){
   if (!TGE.tok) return toast('⚠ ভিডিও যোগ হয়েছে, কিন্তু Bot Token নেই (Settings এ দিন) তাই বটে মেসেজ যায়নি', 'err');
-  const un = String(TGE.uname || '').replace(/^@/, '');
-  const link = un ? `https://t.me/${un}?startapp=video_${vid}` : '';
-  const plain = '🎬 নতুন ভিডিও এসেছে!\n\n' + name + '\n\n▶️ সরাসরি দেখুন 👇' + (link ? '\n' + link : '');
   try{
-    if (TGE.py){
-      await addDoc('broadcasts', { text: plain, target: 'all', kind: 'video', status: 'queued', sent: 0, failed: 0, by: auth.currentUser?.email || '' });
-      return toast('📢 বটের কিউতে গেছে — সবার ইনবক্সে যাবে');
-    }
     const st = (await db.collection('settings').doc('app').get()).data() || {};
-    const vUrl = st.appUrl ? st.appUrl + (st.appUrl.includes('?') ? '&' : '?') + 'video=' + encodeURIComponent(vid) : '';
-    const kb = /^https:\/\//.test(vUrl) ? { reply_markup:{ inline_keyboard:[[{ text:'▶️ ভিডিওটি দেখুন', web_app:{ url: vUrl } }]] } } : {};
+    const un = String(TGE.uname || '').replace(/^@/, '');
+    const vUrl = st.appUrl && /^https:\/\//.test(st.appUrl) ? st.appUrl + (st.appUrl.includes('?') ? '&' : '?') + 'video=' + encodeURIComponent(vid) : '';
+    const tLink = un ? `https://t.me/${un}?startapp=video_${vid}` : '';
+    const row1 = vUrl ? { text:'🎥 Watch Full Video', web_app:{ url: vUrl } } : (tLink ? { text:'🎥 Watch Full Video', url: tLink } : null);
+    const rows = [];
+    if (row1) rows.push([row1]);
+    rows.push([{ text:'💡 ভিডিও দেখার নিয়ম', url: VV_HOWTO_URL }]);
+    const kb = { reply_markup:{ inline_keyboard: rows } };
+    const caption = '<b>' + tEsc(name) + '</b>';
     const ids = new Set();
     (await db.collection('botUsers').get()).forEach(d => { if (d.data().active !== false) ids.add(d.id); });
     Object.values(cache.tg).forEach(l => ids.add(String(l.tgId)));
-    const caption = '🎬 <b>নতুন ভিডিও এসেছে!</b>\n\n' + tEsc(name) + '\n\n▶️ ' + (link ? `<a href="${link}">সরাসরি ভিডিওটি দেখুন</a>` : 'নিচের বাটনে চাপুন') + ' 👇';
     let sent = 0, failed = 0, n = 0;
+    const deleteAt = Date.now() + VV_MSG_TTL_HOURS * 3600 * 1000, items = [];
+    const send = async id => {
+      let m;
+      try{ m = await tgApi('sendPhoto', { chat_id: id, photo: image_url, caption, parse_mode:'HTML', ...kb }); }
+      catch(e){ if (e.code === 429 || e.code === 403) throw e; m = await tgApi('sendMessage', { chat_id: id, text: '🎬 ' + name, ...kb }); }
+      if (m && m.message_id) items.push(id + ':' + m.message_id);
+    };
     for (const id of ids){
-      toast(`📢 পাঠানো হচ্ছে… ${++n}/${ids.size} (পেজ বন্ধ করবেন না)`);
-      const send = async () => {
-        try{ await tgApi('sendPhoto', { chat_id: id, photo: image_url, caption, parse_mode:'HTML', ...kb }); }
-        catch(e){ if (e.code === 429) throw e; await tgApi('sendMessage', { chat_id: id, text: plain, ...kb }); }
-      };
-      try{ await send(); sent++; }
+      toast(`📢 পাঠানো হচ্ছে… ${++n}/${ids.size} (শেষ না হওয়া পর্যন্ত পেজ বন্ধ করবেন না)`);
+      try{ await send(id); sent++; }
       catch(e){
-        if (e.code === 429){ await sleep(((e.retry || 2) + 1) * 1000); try{ await send(); sent++; }catch(_){ failed++; } }
+        if (e.code === 429){ await sleep(((e.retry || 2) + 1) * 1000); try{ await send(id); sent++; }catch(_){ failed++; } }
         else { failed++; if (e.code === 403) db.collection('botUsers').doc(id).set({ active:false }, { merge:true }).catch(()=>{}); }
       }
       await sleep(50);
     }
-    await addDoc('broadcasts', { text: plain, target: 'all', kind: 'video', sent, failed, by: auth.currentUser?.email || '' });
-    toast(`✅ বটে পাঠানো: ${sent}, ব্যর্থ: ${failed}`);
+    for (let k = 0; k < items.length; k += 400) await addDoc('botMsgs', { deleteAt, videoId: vid, items: items.slice(k, k + 400) });
+    await addDoc('broadcasts', { text: '🎬 ' + name, target: 'all', kind: 'video', sent, failed, by: auth.currentUser?.email || '' });
+    toast(`✅ বটে পাঠানো: ${sent}, ব্যর্থ: ${failed} — ${VV_MSG_TTL_HOURS} ঘন্টা পর অটো ডিলেট হবে`);
   }catch(e){ toast('⚠ বটে পাঠানো ব্যর্থ: ' + (e.message || e.code), 'err'); }
 }
 async function vvToggleVideo(id, active){
@@ -3375,6 +3399,7 @@ service cloud.firestore {
     match /tgLinks/{id}    { allow read: if isAdmin() || (signedIn() && request.auth.uid == id); allow write: if isAdmin(); }
     match /botUsers/{id}   { allow read, write: if isAdmin(); }
     match /broadcasts/{id} { allow read, write: if isAdmin(); }
+    match /botMsgs/{id}    { allow read, write: if isAdmin(); }
     match /joinReq/{id} {
       allow create, update: if signedIn() && request.auth.uid == id
                             && request.resource.data.keys().hasOnly(['initData','nonce','ts'])
