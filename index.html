@@ -6,6 +6,7 @@
 <title>Tech BD Admin Panel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 :root{
@@ -224,7 +225,39 @@ tbody tr:last-child td{border-bottom:0}
   .toast{top:auto;bottom:20px;right:14px;left:14px;max-width:none}
   .row-act{flex-direction:column}
   .row-act .btn{width:100%}
-}
+}/* VIP VIRAL VIDEO ADMIN (SCOPED) */
+.vv-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:none}.vv-tabs::-webkit-scrollbar{display:none}
+.vv-tab{padding:10px 16px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink2);font-size:12.5px;font-weight:800;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+.vv-tab.on{background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(236,72,153,.28)}
+.vv-tab .vv-tbdg{background:#ef4444;color:#fff;font-size:10px;padding:1px 6px;border-radius:999px;font-weight:800}
+.vv-vitem{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);margin-top:10px}
+.vv-vitem img{width:54px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#e5e7eb}
+.vv-vinfo{flex:1;min-width:0}
+.vv-vinfo b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vv-vinfo small{color:var(--mute);font-size:11.5px;font-weight:600}
+.vv-ccard{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.vv-ccard.pin{border-color:#f59e0b;background:#fffbeb}
+.vv-chd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.vv-cav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;overflow:hidden;flex-shrink:0}
+.vv-cav img{width:100%;height:100%;object-fit:cover}
+.vv-cmeta{flex:1;min-width:0}
+.vv-cname{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vv-ctime{font-size:11px;color:var(--mute);font-weight:600}
+.vv-vref{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:8px;margin-bottom:8px;color:var(--ink2)}
+.vv-vref img{width:24px;height:24px;border-radius:5px;object-fit:cover}
+.vv-ctext{font-size:13.5px;color:var(--ink);line-height:1.55;margin-bottom:8px;word-break:break-word}
+.vv-reply{background:#fef3c7;border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:9px 12px;margin:8px 0;font-size:12.5px;color:#78350f}
+.vv-cacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.vv-topcard{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);margin-bottom:8px}
+.vv-rank{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:#e5e7eb;color:#374151;flex-shrink:0}
+.vv-topcard.r1{border-left:4px solid #f59e0b;background:#fffbeb}.vv-topcard.r1 .vv-rank{background:#f59e0b;color:#fff}
+.vv-topcard.r2{border-left:4px solid #94a3b8}.vv-topcard.r2 .vv-rank{background:#64748b;color:#fff}
+.vv-topcard.r3{border-left:4px solid #d97706}.vv-topcard.r3 .vv-rank{background:#b45309;color:#fff}
+.vv-tthumb{width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#e5e7eb;display:grid;place-items:center;font-weight:800}
+.vv-pbar{height:5px;border-radius:5px;background:var(--line);margin-top:5px;overflow:hidden}
+.vv-pbar i{display:block;height:100%;background:linear-gradient(90deg,#ec4899,#6366f1)}
+.vv-ucard{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);margin-bottom:8px}
+.vv-luser{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -276,6 +309,57 @@ tbody tr:last-child td{border-bottom:0}
     <div class="acts">
       <button class="btn ghost" onclick="closeModal(false)">Cancel</button>
       <button class="btn red" id="mOk" onclick="closeModal(true)">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIP VIRAL VIDEO MODALS -->
+<div class="modal-bg" id="vvReplyModal">
+  <div class="modal">
+    <h3>👑 রিপ্লাই লিখুন</h3>
+    <div class="field"><textarea id="vvReplyTxt" placeholder="আপনার রিপ্লাই লিখুন…"></textarea></div>
+    <div class="acts">
+      <button class="btn ghost" onclick="$('vvReplyModal').classList.remove('show')">বাতিল</button>
+      <button class="btn amber" onclick="vvSubmitReply()">রিপ্লাই পাঠান</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="vvEditCommentModal">
+  <div class="modal">
+    <h3>✏️ কমেন্ট এডিট</h3>
+    <div class="field"><textarea id="vvEditCmTxt" placeholder="কমেন্ট টেক্সট…"></textarea></div>
+    <div class="acts">
+      <button class="btn ghost" onclick="$('vvEditCommentModal').classList.remove('show')">বাতিল</button>
+      <button class="btn" onclick="vvSubmitEditCm()">সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="vvEditVideoModal">
+  <div class="modal">
+    <h3>🎬 ভিডিও এডিট</h3>
+    <div class="field"><label>ভিডিও নাম</label><input id="vvEVTitle"></div>
+    <div class="field"><label>থাম্বনেইল URL</label><input id="vvEVImg"></div>
+    <div class="field"><label>ডাউনলোড লিংক</label><input id="vvEVLink"></div>
+    <div class="form-grid">
+      <div class="field"><label>ক্যাটাগরি</label><select id="vvEVCat"></select></div>
+      <div class="field"><label>Ad Count</label><input id="vvEVReq" type="number" min="1"></div>
+    </div>
+    <div class="field"><label><input type="checkbox" id="vvEVPrem"> 👑 Premium Tag দেখাবে</label></div>
+    <div class="acts">
+      <button class="btn ghost" onclick="$('vvEditVideoModal').classList.remove('show')">বাতিল</button>
+      <button class="btn" onclick="vvSubmitEditVideo()">সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="vvLikeModal">
+  <div class="modal">
+    <h3>❤️ লাইক ডিটেইলস</h3>
+    <div id="vvLikeContent" style="max-height:55vh;overflow:auto"></div>
+    <div class="acts" style="margin-top:16px">
+      <button class="btn ghost" onclick="$('vvLikeModal').classList.remove('show')">বন্ধ করুন</button>
     </div>
   </div>
 </div>
@@ -388,10 +472,8 @@ $('logout').addEventListener('click', async () => {
     auth.signOut();
     toast('লগআউট হয়েছে', 'info');
   }
-});
-
-/* ═══════════════ CACHE ═══════════════ */
-const cache = { tg:{}, users:[], withdrawals:[], promos:[], supportQ:[], faq:[], ads:[], tasks:[], banners:[], announcements:[], lbMeta:null, payoutCount:null, fbSales:[], igSales:[], gmSales:[] };
+});/* ═══════════════ CACHE ═══════════════ */
+const cache = { tg:{}, users:[], withdrawals:[], promos:[], supportQ:[], faq:[], ads:[], tasks:[], banners:[], announcements:[], lbMeta:null, payoutCount:null, fbSales:[], igSales:[], gmSales:[], vipVideos:[], vipFilters:[], vipLinks:[], vipComments:[], vipVideoLikes:[], vipCommentLikes:[] };
 
 async function boot(){
   $('view').innerHTML = '<div class="loading">Loading data…</div>';
@@ -429,6 +511,18 @@ async function refreshAll(){
     try{ cache.fbSales = (await safeList('fbSales')).sort((a,b)=>tsMs(b.ts)-tsMs(a.ts)); }catch(e){ cache.fbSales = []; }
     try{ cache.igSales = (await safeList('igSales')).sort((a,b)=>tsMs(b.ts)-tsMs(a.ts)); }catch(e){ cache.igSales = []; }
     try{ cache.gmSales = (await safeList('gmSales')).sort((a,b)=>tsMs(b.ts)-tsMs(a.ts)); }catch(e){ cache.gmSales = []; }
+    try{
+      const [vv, vf, vl, vc, vlk, vclk] = await Promise.all([
+        safeList('vipVideos'), safeList('vipFilters'), safeList('vipLinks'),
+        safeList('vipComments'), safeList('vipVideoLikes'), safeList('vipCommentLikes')
+      ]);
+      cache.vipVideos = vv.sort((a,b)=>(+b.created_at||tsMs(b.ts))-(+a.created_at||tsMs(a.ts)));
+      cache.vipFilters = vf.sort((a,b)=>(+a.order||0)-(+b.order||0));
+      cache.vipLinks = vl.sort((a,b)=>(+a.order||0)-(+b.order||0));
+      cache.vipComments = vc.sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||((+b.created_at||tsMs(b.ts))-(+a.created_at||tsMs(a.ts))));
+      cache.vipVideoLikes = vlk;
+      cache.vipCommentLikes = vclk;
+    }catch(e){ console.warn('vip refresh:', e.message); }
   } catch(e){
     console.error('refreshAll error:', e);
   }
@@ -441,6 +535,7 @@ function showHome(){
   const pendingFb = (cache.fbSales||[]).filter(x => x.status === 'pending').length;
   const pendingIg = (cache.igSales||[]).filter(x => x.status === 'pending').length;
   const pendingGm = (cache.gmSales||[]).filter(x => x.status === 'pending').length;
+  const openVipCm = (cache.vipComments||[]).filter(c => !c.admin_reply).length;
   const online  = cache.users.filter(u => Date.now() - tsMs(u.lastSeen) < 75000).length;
   const approved = cache.withdrawals.filter(w => w.status === 'approved');
   const totalPaid = approved.reduce((a,x)=>a+(+x.amount||0),0);
@@ -449,6 +544,7 @@ function showHome(){
     { v:'users',       icon:'👥', label:'Users',         desc:'সব মেম্বার দেখুন ও কন্ট্রোল করুন',  color:'f-blue'   },
     { v:'ads',         icon:'💵', label:'Ads',           desc:'বিজ্ঞাপন যোগ, এডিট, ডিলিট',        color:'f-primary' },
     { v:'game',        icon:'🎮', label:'Game',          desc:'Bubble Shooter: লেভেল, reward, ad', color:'f-indigo' },
+    { v:'vipvideo',    icon:'🎬', label:'VIP Viral Video', desc:'ভিডিও, ক্যাটাগরি, কমেন্ট ও টপ লিস্ট', color:'f-pink', badge:openVipCm },
     { v:'join',        icon:'📣', label:'Join Gate',     desc:'চ্যানেল/গ্রুপ জয়েন না করলে অ্যাপ বন্ধ', color:'f-orange' },
     { v:'tasks',       icon:'✅', label:'Tasks',         desc:'Web, YouTube, Telegram টাস্ক',     color:'f-emerald' },
     { v:'banners',     icon:'🎨', label:'Banners',       desc:'হোম স্ক্রিনের ব্যানার',            color:'f-purple' },
@@ -516,13 +612,15 @@ function go(v){
   setTimeout(async () => {
     try {
       const map = {
-        users: viewUsers, ads: viewAds, tasks: viewTasks,
+        users: viewUsers, tasks: viewTasks,
         banners: viewBanners, withdrawals: viewWithdrawals, promos: viewPromos,
         announce: viewAnnouncements, support: viewSupport,
         notify: viewNotify, security: viewSecurity
       };
       if (v === 'settings') {
         view.innerHTML = await viewSettings();
+      } else if (v === 'vipvideo') {
+        view.innerHTML = await viewVipVideo();
       } else if (v === 'gmsell') {
         view.innerHTML = await viewGmSell();
       } else if (v === 'igsell') {
@@ -531,6 +629,8 @@ function go(v){
         view.innerHTML = await viewFbSell();
       } else if (v === 'game') {
         view.innerHTML = await viewGame();
+      } else if (v === 'ads') {
+        view.innerHTML = await viewAds();
       } else if (v === 'join') {
         view.innerHTML = await viewJoin();
       } else if (v === 'chats') {
@@ -619,9 +719,7 @@ async function toggleBan(uid, banned){
     toast(banned ? 'ইউজার ব্যান করা হলো' : 'আনব্যান করা হলো');
     await refreshAll(); go('users');
   }catch(e){ toast('ব্যর্থ: '+e.message, 'err'); }
-}
-
-/* ═══════════════ TELEGRAM BOT ENGINE ═══════════════ */
+}/* ═══════════════ TELEGRAM BOT ENGINE ═══════════════ */
 const TGE = { tok:'', chan:'-1004408557794', uname:'TECH_BD_INCOME_BOT', on:false, gen:0, unsub:[], log:[], adm:{ t:0, ids:new Set() }, off:0 };
 try{ TGE.off = +localStorage.getItem('tge_off') || 0; }catch(e){}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -919,9 +1017,7 @@ async function testBot(){
     toast('✅ সব ঠিক আছে — চ্যানেলে টেস্ট মেসেজ গেছে');
   }catch(e){ toast('❌ ' + e.message + ' (বট চ্যানেলের অ্যাডমিন?)', 'err'); }
 }
-function copyRules(){ const t = $('rulesBox'); t.select(); try{ navigator.clipboard.writeText(t.value); }catch(e){ document.execCommand('copy'); } toast('Rules কপি হয়েছে ✅'); }
-
-/* ═══════════════ USER BALANCE (admin) ═══════════════ */
+function copyRules(){ const t = $('rulesBox'); t.select(); try{ navigator.clipboard.writeText(t.value); }catch(e){ document.execCommand('copy'); } toast('Rules কপি হয়েছে ✅'); }/* ═══════════════ USER BALANCE (admin) ═══════════════ */
 async function userBal(uid, excludeId){
   const g = n => db.collection(n).where('uid','==',uid).get();
   const [td,av,bo,pu,rb,aj,wd,gw] = await Promise.all(['taskDone','adViews','bonuses','promoUse','refBonuses','adjustments','withdrawals'].map(g).concat(db.collection('gameWins').where('uid','==',uid).get().catch(() => ({ forEach(){} }))));
@@ -1013,12 +1109,45 @@ async function openChatLog(id){
 }
 
 /* ═══════════════ ADS ═══════════════ */
-function viewAds(){
+/* Ad placement system: নতুন জায়গা যোগ করতে শুধু এই লিস্টে একটা লাইন বাড়ান (user.html এ adNets("key") ব্যবহার করুন) */
+const AD_PLACES = [
+  ['earn',        '💵 Earn Ads'],
+  ['game_before', '🎮 Game – লেভেল শুরুর আগে'],
+  ['game_after',  '🎮 Game – লেভেল শেষে'],
+  ['vip_video',   '🎬 VIP Viral Video'],
+  ['app_open',    '🚀 App Open – অ্যাপ খুললে'],
+  ['btn_first',   '👆 Button – প্রথম ক্লিকে']
+];
+const AD_PL_DEF = ['earn', 'game_before', 'game_after']; /* পুরনো Ad ও নতুন Ad এর ডিফল্ট টিক; App Open / Button / VIP নিজে টিক দিতে হবে */
+const adPlaces = a => (Array.isArray(a.places) && a.places.length) ? a.places : AD_PL_DEF;
+const adType = a => a.type || ((a.net === 'adsgram' && /^int-/.test(a.pid || '')) ? 'interstitial' : 'reward');
+function adPlaceBoxes(sel, cls, onch){
+  return AD_PLACES.map(p => `<label style="display:flex;gap:6px;align-items:center;font-size:12px;white-space:nowrap;margin:2px 0"><input type="checkbox" class="${cls}" value="${p[0]}" ${sel.includes(p[0]) ? 'checked' : ''} ${onch || ''}> ${p[1]}</label>`).join('');
+}
+async function viewAds(){
+  let st = {};
+  try{ const d = await db.collection('settings').doc('app').get(); st = d.exists ? d.data() : {}; }catch(e){ console.warn('ads settings:', e.message); }
+  const aoOn = st.appOpenAd !== false, bfOn = st.btnFirstAd !== false, bfMode = st.btnAdMode === 'once' ? 'once' : 'session';
   return `
     ${viewHead('💵','Ads','বিজ্ঞাপন যোগ, এডিট, ডিলিট',
       `<span class="pill-stat">${cache.ads.length} Total</span>
        <span class="pill-stat info">${cache.ads.filter(a=>a.active!==false).length} Active</span>`
     )}
+    <div class="card">
+      <h3><span class="ic">⚡</span> Auto Ads (অ্যাপ খুললে / প্রথম ক্লিকে)</h3>
+      <div class="notice"><span class="em">ℹ️</span><div>
+        নিচের Ads লিস্টে যে Ad এ <b>🚀 App Open</b> টিক দেবেন সেটা অ্যাপ খুললে একবার দেখাবে। <b>👆 Button</b> টিক দিলে ইউজার প্রতিটা বাটনে প্রথমবার ক্লিক করলে Ad দেখাবে, তারপর বাটনের কাজ চলবে।<br>
+        কোনো Ad তে টিক না থাকলে ওই জায়গায় Ad আসবে না। Earn/Game/VIP Video-র নিজস্ব বাটনে ও চ্যাট/কপি বাটনে এটা কাজ করে না।
+      </div></div>
+      <div class="form-grid">
+        <div class="field full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="au_ao" ${aoOn ? 'checked' : ''}> 🚀 অ্যাপ খুললে Ad দেখাবে</label></div>
+        <div class="field full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="au_bf" ${bfOn ? 'checked' : ''}> 👆 প্রতিটা বাটনে প্রথম ক্লিকে Ad দেখাবে</label></div>
+        <div class="field"><label>প্রথম ক্লিক কখন গোনা হবে</label>
+          <select id="au_md"><option value="session" ${bfMode === 'session' ? 'selected' : ''}>প্রতিবার অ্যাপ খুললে নতুন করে (প্রতি সেশনে একবার)</option><option value="once" ${bfMode === 'once' ? 'selected' : ''}>সারা জীবনে শুধু একবার</option></select>
+        </div>
+      </div>
+      <button class="btn blue" style="margin-top:12px" onclick="autoAdsSave()">💾 Save Auto Ads</button>
+    </div>
     <div class="card">
       <h3 class="blue"><span class="ic">➕</span> নতুন Ad</h3>
       <div class="form-grid">
@@ -1034,6 +1163,12 @@ function viewAds(){
         <div class="field"><label>STATUS</label>
           <select id="ad_a"><option value="true">Active</option><option value="false">Inactive</option></select>
         </div>
+        <div class="field"><label>AD TYPE</label>
+          <select id="ad_ty"><option value="reward">🎁 Reward Ad (শেষ পর্যন্ত দেখতে হবে)</option><option value="interstitial">📺 Interstitial Ad (ফুল স্ক্রিন, বন্ধ করা যাবে)</option></select>
+        </div>
+        <div class="field full"><label>কোথায় কোথায় দেখাবে (PLACEMENT)</label>
+          <div style="display:flex;gap:6px 18px;flex-wrap:wrap">${adPlaceBoxes(AD_PL_DEF, 'ad_pl')}</div>
+        </div>
       </div>
       <button class="btn blue" style="margin-top:16px" onclick="addAd()">➕ Add Ad</button>
     </div>
@@ -1041,18 +1176,20 @@ function viewAds(){
       <h3><span class="ic">💵</span> সব Ads (${cache.ads.length})</h3>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>Title</th><th>Reward</th><th>Sec</th><th>Network</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Title</th><th>Reward</th><th>Sec</th><th>Network</th><th>Type</th><th>Placement</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody>${cache.ads.map(a => `
             <tr>
               <td><b>${esc(a.title || '—')}</b></td>
               <td>৳${(+a.reward||0).toFixed(2)}</td>
               <td>${a.seconds || 10}s</td><td><span class="chip ${a.net==='link'?'':'blue'}">${a.net==='taddy'?'Taddy':(a.net==='adsgram'?'Adsgram':'Link')}</span></td>
+              <td><select onchange="adSet('${a.id}',{type:this.value})" style="min-width:120px"><option value="reward" ${adType(a)==='reward'?'selected':''}>🎁 Reward</option><option value="interstitial" ${adType(a)==='interstitial'?'selected':''}>📺 Interstitial</option></select></td>
+              <td><div id="pl_${a.id}">${adPlaceBoxes(adPlaces(a), 'pl_'+a.id, `onchange="adPlSave('${a.id}')"`)}</div></td>
               <td>${a.active !== false ? '<span class="badge ok">Active</span>' : '<span class="badge rej">Off</span>'}</td>
               <td class="row-act">
                 <button class="btn sm ghost" onclick="toggleActive('ads','${a.id}',${a.active===false})">${a.active===false?'Enable':'Disable'}</button>
                 <button class="btn sm red" onclick="delRow('ads','${a.id}')">🗑</button>
               </td>
-            </tr>`).join('') || '<tr><td colspan="6" class="empty"><span class="em">📭</span>কোনো Ad নেই</td></tr>'}
+            </tr>`).join('') || '<tr><td colspan="8" class="empty"><span class="em">📭</span>কোনো Ad নেই</td></tr>'}
           </tbody>
         </table>
       </div>
@@ -1069,14 +1206,40 @@ async function addAd(){
   const active  = $('ad_a').value === 'true';
   if (!title) return toast('Title দরকার', 'err');
   if (net === 'taddy' && !/^[A-Za-z0-9]{8,64}$/.test(wid)) return toast('Taddy এর জন্য সঠিক Pub ID দিন', 'err');
-  const bid = $('ad_b').value.trim();
+  let bid = $('ad_b').value.trim();
+  const type = $('ad_ty').value;
+  const places = [...document.querySelectorAll('.ad_pl:checked')].map(x => x.value);
+  if (!places.length) return toast('কমপক্ষে একটা জায়গা (Placement) সিলেক্ট করুন', 'err');
   if (net === 'adsgram' && !/^(int-|task-)?[0-9]{1,12}$/.test(bid)) return toast('Adsgram এর জন্য সঠিক Block ID দিন (যেমন 12345 বা int-12345)', 'err');
+  if (net === 'adsgram'){ /* Adsgram: interstitial ব্লকের ID তে int- থাকে, reward ব্লকে থাকে না */
+    if (type === 'interstitial' && /^[0-9]+$/.test(bid)) bid = 'int-' + bid;
+    if (type === 'reward' && /^int-/.test(bid)) bid = bid.slice(4);
+  }
   if (net === 'link' && !/^https?:\/\//i.test(url)) return toast('Direct Link এর জন্য সঠিক URL দিন', 'err');
   try{
-    await addDoc('ads', { title, reward, seconds, url, net, pid: net === 'taddy' ? wid : (net === 'adsgram' ? bid : ''), active, order: Date.now() });
+    await addDoc('ads', { title, reward, seconds, url, net, type, places, pid: net === 'taddy' ? wid : (net === 'adsgram' ? bid : ''), active, order: Date.now() });
     toast('Ad যোগ হয়েছে ✅');
     await refreshAll(); go('ads');
   }catch(e){ toast('ব্যর্থ: '+e.message, 'err'); }
+}
+
+async function autoAdsSave(){
+  try{
+    await db.collection('settings').doc('app').set({ appOpenAd: $('au_ao').checked, btnFirstAd: $('au_bf').checked, btnAdMode: $('au_md').value }, { merge: true });
+    toast('Auto Ads সেভ হয়েছে ✅');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+async function adSet(id, patch){
+  try{
+    await updateDoc('ads', id, patch);
+    const row = cache.ads.find(x => x.id === id); if (row) Object.assign(row, patch);
+    toast('Ad আপডেট হয়েছে ✅');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+async function adPlSave(id){
+  const places = [...document.querySelectorAll('.pl_' + id + ':checked')].map(x => x.value);
+  if (!places.length){ toast('কমপক্ষে একটা জায়গা রাখুন', 'err'); const row = cache.ads.find(x => x.id === id); document.querySelectorAll('.pl_' + id).forEach(x => x.checked = adPlaces(row || {}).includes(x.value)); return; }
+  await adSet(id, { places });
 }
 
 /* ═══════════════ TASKS ═══════════════ */
@@ -1202,9 +1365,7 @@ async function addBanner(){
     toast('Banner যোগ হয়েছে ✅');
     await refreshAll(); go('banners');
   }catch(e){ toast('ব্যর্থ: '+e.message, 'err'); }
-}
-
-/* ═══════════════ WITHDRAWALS ═══════════════ */
+}/* ═══════════════ WITHDRAWALS ═══════════════ */
 function viewWithdrawals(){
   const pend = cache.withdrawals.filter(w => w.status === 'pending');
   const done = cache.withdrawals.filter(w => w.status !== 'pending');
@@ -1264,7 +1425,6 @@ function payoutData(id, w){
 /** One public record per approved withdrawal (document id = withdrawal id, so it can never be duplicated). */
 async function publishPayout(id, w){
   const d = payoutData(id, w), ref = db.collection('payoutsFeed').doc(id);
-  /* one transaction: the admin panel and bot.py can approve at the same moment, only ONE of them creates the record */
   const created = await db.runTransaction(async tx => {
     const ex = await tx.get(ref);
     if (ex.exists){ const upd = { acct: d.acct, ref: d.ref, method: d.method }; if (d.txid) upd.txid = d.txid; tx.set(ref, upd, { merge: true }); return false; }
@@ -1480,9 +1640,7 @@ async function addFaq(){
     toast('FAQ যোগ হয়েছে ✅');
     await refreshAll(); go('support');
   }catch(e){ toast('ব্যর্থ: '+e.message, 'err'); }
-}
-
-/* ═══════════════ SETTINGS ═══════════════ */
+}/* ═══════════════ SETTINGS ═══════════════ */
 async function viewSettings(){
   let s = {};
   try{
@@ -1652,7 +1810,7 @@ function gameCard(s){
     <h3><span class="ic">🎮</span> Game & Earn</h3>
     <div class="notice"><span class="em">ℹ️</span><div>
       ইউজারের হোম পেজে "Play Game & Earn" কার্ড দেখাবে। ছোট ছোট লেভেলের বাবল শুটার গেম। প্রতিটা লেভেল জিতলে নিচের টাকা পাবে।<br>
-      বিজ্ঞাপন আপনার <b>Ads</b> পেজে যোগ করা নেটওয়ার্ক থেকেই আসে।<br>
+      বিজ্ঞাপন আপনার <b>Ads</b> পেজে যোগ করা নেটওয়ার্ক থেকেই আসে। সেখানে প্রতিটা Ad এর জন্য Reward/Interstitial টাইপ ও <b>Game – লেভেল শুরুর আগে / শেষে</b> টিক দিয়ে ঠিক করুন কোন Ad গেমে দেখাবে (কোনো Ad টিক না থাকলে গেমে Ad আসবে না)।<br>
       ⚠️ প্রতিদিনের লিমিট (সর্বোচ্চ ৫০) ইউজারের অ্যাপে প্রয়োগ হয়। Firestore Rules আপডেট করা না থাকলে গেমের reward সেভ হবে না।
     </div></div>
     <div class="form-grid">
@@ -1825,7 +1983,7 @@ function jfRead(row){
 }
 function jfValid(it){
   if (!it.title) return 'নাম লিখুন';
-  if (!/^https:\/\/t\.me\/[A-Za-z0-9_+\/-]{3,60}$/.test(it.link)) return it.title + ': লিংক ঠিক নয় (https://t.me/… হতে হবে)';
+  if (!/^https:\/\/t\.me\/[A-Za-z0-9_+\/-]{3,60}$/.test(it.link)) return it.title + ': লিংক ঠিক নয় (https://t.me/… দিয়ে শুরু)';
   if (!/^(@[A-Za-z0-9_]{5,32}|-100\d{6,14})$/.test(it.chat)) return it.title + ': Chat ID ঠিক নয় (@username বা -100… দিন; প্রাইভেট হলে সংখ্যার আইডি লাগবে)';
   if (it.logo && !/^https:\/\/[^\s"'<>]{3,300}$/.test(it.logo)) return it.title + ': Logo লিংক ঠিক নয়';
   return '';
@@ -1851,8 +2009,7 @@ async function jfSave(){
     await db.collection('settings').doc('app').set({ forceJoin: { on, items: items.slice(0, 10) } }, { merge: true });
     toast(on ? 'Force Join চালু হয়েছে ✅' : 'Force Join সেভ হয়েছে (বন্ধ আছে)');
   }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
-}
-/* =============== JOIN GATE (Admin) =============== */
+}/* =============== JOIN GATE (Admin) =============== */
 const JOIN_MAX = 10;
 const JOIN_LINK = /^https:\/\/t\.me\/(\+[A-Za-z0-9_-]{6,40}|joinchat\/[A-Za-z0-9_-]{6,40}|[A-Za-z0-9_]{4,32})$/;
 const JOIN_CHAT = /^(@[A-Za-z0-9_]{4,32}|-100\d{6,14})$/;
@@ -2370,9 +2527,7 @@ async function signOutAll(){
   if (!ok) return;
   try{ await auth.signOut(); toast('✅ সাইনআউট হয়েছে'); }
   catch(e){ toast('ব্যর্থ: ' + (e.code || e.message), 'err'); }
-}
-
-/* ═══════════════ FACEBOOK ID SELL (admin) ═══════════════ */
+}/* ═══════════════ FACEBOOK ID SELL (admin) ═══════════════ */
 async function viewFbSell(){
   let st = {};
   try{ st = (await db.collection('settings').doc('app').get()).data() || {}; }catch(e){}
@@ -2722,7 +2877,404 @@ async function toggleActive(col, id, active){
     else if (col === 'banners') go('banners');
     else showHome();
   }catch(e){ toast('ব্যর্থ: '+e.message, 'err'); }
+}/* ═══════════════ VIP VIRAL VIDEO (Admin — Firestore) ═══════════════ */
+let VV_TAB = 'videos';
+let VV_CM_FILTER = 'all';
+let VV_EDIT_VID = null;
+let VV_REPLY_CID = null;
+let VV_EDIT_CID = null;
+
+function vvAgo(ms){
+  if (!ms) return 'just now';
+  const s = Math.floor((Date.now() - ms) / 1000);
+  if (s < 60) return 'just now';
+  const m = Math.floor(s / 60);
+  if (m < 60) return m + 'm ago';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + 'h ago';
+  return Math.floor(h / 24) + 'd ago';
 }
+function vvTab(t){ VV_TAB = t; go('vipvideo'); }
+function vvComputeLikes(){
+  const mp = {};
+  (cache.vipVideoLikes || []).forEach(x => {
+    if (!x.videoId) return;
+    if (!mp[x.videoId]) mp[x.videoId] = { count:0, users:[] };
+    mp[x.videoId].count++;
+    mp[x.videoId].users.push(x);
+  });
+  return mp;
+}
+function vvComputeCLikes(){
+  const mp = {};
+  (cache.vipCommentLikes || []).forEach(x => {
+    if (!x.commentId) return;
+    if (!mp[x.commentId]) mp[x.commentId] = { count:0, users:[] };
+    mp[x.commentId].count++;
+    mp[x.commentId].users.push(x);
+  });
+  return mp;
+}
+function vvComputeUsers(){
+  const u = {};
+  (cache.vipVideoLikes || []).forEach(x => {
+    const id = x.uid; if (!id) return;
+    if (!u[id]) u[id] = { uid:id, name:x.name||'User', username:x.username||'', photo:x.photo_url||'', likes:0, comments:0, clikes:0 };
+    u[id].likes++;
+    if (x.photo_url && !u[id].photo) u[id].photo = x.photo_url;
+  });
+  (cache.vipComments || []).forEach(c => {
+    const id = c.uid; if (!id) return;
+    if (!u[id]) u[id] = { uid:id, name:c.user_name||'User', username:c.username||'', photo:c.photo_url||'', likes:0, comments:0, clikes:0 };
+    u[id].comments++;
+    if (c.photo_url && !u[id].photo) u[id].photo = c.photo_url;
+  });
+  (cache.vipCommentLikes || []).forEach(x => {
+    const id = x.uid; if (!id) return;
+    if (!u[id]) u[id] = { uid:id, name:'User', username:'', photo:'', likes:0, comments:0, clikes:0 };
+    u[id].clikes++;
+  });
+  return Object.values(u);
+}
+
+async function viewVipVideo(){
+  let st = {};
+  try{ const d = await db.collection('settings').doc('app').get(); st = d.exists ? d.data() : {}; }catch(e){}
+  const vids = cache.vipVideos || [], cms = cache.vipComments || [], filters = cache.vipFilters || [], links = cache.vipLinks || [];
+  const vLikes = vvComputeLikes(), totalLikes = (cache.vipVideoLikes || []).length, noReply = cms.filter(c => !c.admin_reply).length;
+  const users = vvComputeUsers();
+
+  const tabs = [
+    ['videos',   '🎬 ভিডিও',      vids.length],
+    ['comments', '💬 কমেন্ট',      noReply ? noReply : 0],
+    ['top',      '🏆 টপ লিস্ট',    0],
+    ['users',    '👥 VIP ইউজার',  users.length],
+    ['cats',     '🏷️ ক্যাটাগরি',  filters.length],
+    ['links',    '🔗 মেনু লিংক',   links.length],
+    ['settings', '⚙️ সেটিংস',     0]
+  ];
+
+  let body = '';
+  if (VV_TAB === 'videos'){
+    const catOpts = `<option value="all">All</option>` + filters.map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
+    body = `
+      <div class="card">
+        <h3 class="pink"><span class="ic">🎬</span> নতুন VIP ভিডিও আপলোড</h3>
+        <div class="notice"><span class="em">💵</span><div>VIP ভিডিওতে <b>মূল অ্যাডমিন প্যানেলের Ads পেজ</b> থেকে অ্যাড দেখাবে। চাইলে Ads পেজে গিয়ে আপনার Adsgram / Taddy / Direct Link অ্যাডে <b>🎬 VIP Viral Video</b> টিক দিয়ে দিন। <button class="btn sm blue" type="button" style="margin-left:8px" onclick="go('ads')">Ads পেজে যান</button></div></div>
+        <div class="form-grid">
+          <div class="field full"><label>ভিডিও নাম</label><input id="vvTitle" placeholder="Video Title"></div>
+          <div class="field full"><label>থাম্বনেইল URL</label><input id="vvImg" placeholder="https://..."></div>
+          <div class="field full"><label>ডাউনলোড লিংক</label><input id="vvLink" placeholder="https://..."></div>
+          <div class="field"><label>ক্যাটাগরি</label><select id="vvCat">${catOpts}</select></div>
+          <div class="field"><label>Ad Count (কতটি অ্যাড দেখলে আনলক)</label><input id="vvReq" type="number" min="1" value="1"></div>
+          <div class="field full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vvPrem"> 👑 Premium ব্যাজ দেখাবে</label></div>
+        </div>
+        <button class="btn" style="margin-top:12px" onclick="vvUploadVideo()">🚀 PUBLISH VIDEO</button>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🎞️</span> সব VIP ভিডিও (${vids.length})</h3>
+        ${vids.map(v => {
+          const lk = (vLikes[v.id]?.count) || 0;
+          return `<div class="vv-vitem">
+            <img src="${esc(v.image_url||'')}" onerror="this.src='https://via.placeholder.com/54x44?text=VIP'">
+            <div class="vv-vinfo">
+              <b>${esc(v.name||'—')}</b>
+              <small>👁 ${v.view_count||0} • ❤️ ${lk} • Ads: ${v.ad_watches_required||1} • ${esc(v.category||'all')} • ${v.active!==false?'🟢 Active':'🔴 Off'}</small>
+            </div>
+            <div class="row-act">
+              <button class="btn sm ghost" onclick="vvToggleVideo('${esc(v.id)}',${v.active===false})">${v.active===false?'Enable':'Disable'}</button>
+              <button class="btn sm amber" onclick="vvOpenEditVideo('${esc(v.id)}')">✏️</button>
+              <button class="btn sm red" onclick="vvDel('vipVideos','${esc(v.id)}')">🗑</button>
+            </div>
+          </div>`;
+        }).join('') || '<div class="empty"><span class="em">🎬</span>কোনো VIP ভিডিও নেই</div>'}
+      </div>`;
+  } else if (VV_TAB === 'comments'){
+    body = `
+      <div class="card">
+        <h3><span class="ic">💬</span> কমেন্ট ম্যানেজ (${cms.length})</h3>
+        <div class="field"><input id="vvCmSearch" placeholder="কমেন্ট বা ইউজারের নাম দিয়ে খুঁজুন…" oninput="vvRenderComments()"></div>
+        <div class="vv-tabs" id="vvCmTabs">
+          <button class="vv-tab ${VV_CM_FILTER==='all'?'on':''}" onclick="vvSetCmFilter('all',this)">সব</button>
+          <button class="vv-tab ${VV_CM_FILTER==='no-reply'?'on':''}" onclick="vvSetCmFilter('no-reply',this)">রিপ্লাই নেই</button>
+          <button class="vv-tab ${VV_CM_FILTER==='replied'?'on':''}" onclick="vvSetCmFilter('replied',this)">রিপ্লাই আছে</button>
+          <button class="vv-tab ${VV_CM_FILTER==='pinned'?'on':''}" onclick="vvSetCmFilter('pinned',this)">📌 পিন</button>
+        </div>
+        <div id="vvCmBox">${vvCommentsHtml()}</div>
+      </div>`;
+  } else if (VV_TAB === 'top'){
+    const topLiked = vids.map(v => ({ ...v, lk: vLikes[v.id]?.count || 0 })).sort((a,b)=>b.lk-a.lk).slice(0,5);
+    const maxL = topLiked[0]?.lk || 1;
+    const cc = {}; cms.forEach(c => { cc[c.videoId] = (cc[c.videoId]||0)+1; });
+    const topCm = vids.map(v => ({ ...v, cm: cc[v.id] || 0 })).sort((a,b)=>b.cm-a.cm).slice(0,5);
+    const maxC = topCm[0]?.cm || 1;
+    const ucc = {}; cms.forEach(c => { const n = c.user_name||'Guest'; ucc[n] = (ucc[n]||0)+1; });
+    const topU = Object.entries(ucc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const maxU = topU[0]?.[1] || 1;
+    body = `
+      <div class="card">
+        <h3><span class="ic">🔥</span> Top 5 Liked Videos</h3>
+        ${topLiked.length ? topLiked.map((v,i)=>`<div class="vv-topcard r${i+1}">
+          <div class="vv-rank">${i+1}</div>
+          <img class="vv-tthumb" src="${esc(v.image_url||'')}" onerror="this.style.display='none'">
+          <div style="flex:1;min-width:0"><b>${esc(v.name)}</b><small style="color:var(--mute)">👁 ${v.view_count||0} views</small><div class="vv-pbar"><i style="width:${Math.round(v.lk/maxL*100)}%"></i></div></div>
+          <span class="chip pink">❤️ ${v.lk}</span>
+        </div>`).join('') : '<div class="empty">কোনো লাইক নেই</div>'}
+      </div>
+      <div class="card">
+        <h3 class="blue"><span class="ic">💬</span> Top 5 Commented Videos</h3>
+        ${topCm.length ? topCm.map((v,i)=>`<div class="vv-topcard r${i+1}">
+          <div class="vv-rank">${i+1}</div>
+          <img class="vv-tthumb" src="${esc(v.image_url||'')}" onerror="this.style.display='none'">
+          <div style="flex:1;min-width:0"><b>${esc(v.name)}</b><small style="color:var(--mute)">👁 ${v.view_count||0} views</small><div class="vv-pbar"><i style="width:${Math.round(v.cm/maxC*100)}%"></i></div></div>
+          <span class="chip blue">💬 ${v.cm}</span>
+        </div>`).join('') : '<div class="empty">কোনো কমেন্ট নেই</div>'}
+      </div>
+      <div class="card">
+        <h3 class="purple"><span class="ic">👑</span> Top 5 Active Users</h3>
+        ${topU.length ? topU.map(([nm,cnt],i)=>`<div class="vv-topcard r${i+1}">
+          <div class="vv-rank">${i+1}</div>
+          <div class="vv-tthumb">${esc(nm.charAt(0).toUpperCase())}</div>
+          <div style="flex:1;min-width:0"><b>${esc(nm)}</b><div class="vv-pbar"><i style="width:${Math.round(cnt/maxU*100)}%"></i></div></div>
+          <span class="chip purple">💬 ${cnt}</span>
+        </div>`).join('') : '<div class="empty">কোনো অ্যাক্টিভ ইউজার নেই</div>'}
+      </div>`;
+  } else if (VV_TAB === 'users'){
+    body = `
+      <div class="card">
+        <h3><span class="ic">👥</span> VIP ভিডিও ইউজার (${users.length})</h3>
+        <div class="field"><input id="vvUserSearch" placeholder="নাম বা username দিয়ে খুঁজুন…" oninput="vvRenderUsers()"></div>
+        <div id="vvUserBox">${vvUsersHtml()}</div>
+      </div>`;
+  } else if (VV_TAB === 'cats'){
+    body = `
+      <div class="card">
+        <h3 class="purple"><span class="ic">🏷️</span> নতুন ক্যাটাগরি</h3>
+        <div class="form-grid">
+          <div class="field"><label>ID (যেমন: viral)</label><input id="vvCatId" placeholder="viral"></div>
+          <div class="field"><label>Name (যেমন: ভাইরাল)</label><input id="vvCatName" placeholder="ভাইরাল"></div>
+        </div>
+        <button class="btn purple" style="margin-top:10px" onclick="vvAddCat()">➕ Add Category</button>
+      </div>
+      <div class="card">
+        <h3><span class="ic">📋</span> সব ক্যাটাগরি (${filters.length})</h3>
+        ${filters.map(f=>`<div class="vv-vitem"><div class="vv-vinfo"><b>${esc(f.name)}</b><small>ID: ${esc(f.id)}</small></div><button class="btn sm red" onclick="vvDel('vipFilters','${esc(f.id)}')">🗑</button></div>`).join('') || '<div class="empty">কোনো ক্যাটাগরি নেই</div>'}
+      </div>`;
+  } else if (VV_TAB === 'links'){
+    body = `
+      <div class="card">
+        <h3 class="blue"><span class="ic">🔗</span> নতুন মেনু লিংক</h3>
+        <div class="form-grid">
+          <div class="field"><label>Title</label><input id="vvLTitle" placeholder="Channel / Group Name"></div>
+          <div class="field"><label>URL</label><input id="vvLUrl" placeholder="https://..."></div>
+        </div>
+        <button class="btn blue" style="margin-top:10px" onclick="vvAddLink()">➕ Add Link</button>
+      </div>
+      <div class="card">
+        <h3><span class="ic">🔗</span> সব লিংক (${links.length})</h3>
+        ${links.map(l=>`<div class="vv-vitem"><div class="vv-vinfo"><b>${esc(l.title)}</b><small>${esc(l.url)}</small></div><button class="btn sm red" onclick="vvDel('vipLinks','${esc(l.id)}')">🗑</button></div>`).join('') || '<div class="empty">কোনো লিংক নেই</div>'}
+      </div>`;
+  } else {
+    body = `
+      <div class="card">
+        <h3><span class="ic">⚙️</span> VIP Viral Video সেটিংস</h3>
+        <div class="notice"><span class="em">📣</span><div><b>অ্যাড নেটওয়ার্ক নিয়ন্ত্রণ:</b> এখানে আলাদা কোনো অ্যাড নেটওয়ার্ক নেই। আপনার মূল অ্যাডমিন প্যানেলের <b>Ads</b> পেজে যে Adsgram / Taddy / Direct Link অ্যাডগুলো আছে, সেগুলোই VIP Viral Video-তে চলবে। <button class="btn sm blue" type="button" style="margin-left:8px" onclick="go('ads')">Ads পেজ খুলুন</button></div></div>
+        <div class="form-grid">
+          <div class="field"><label>Daily Ad Watch Limit (VIP Video)</label><input id="vvStLim" type="number" min="1" value="${esc(st.vipDailyLimit || 20)}"></div>
+          <div class="field"><label>Tutorial Embed URL (YouTube / Embed)</label><input id="vvStTut" value="${esc(st.vipTutorialUrl || '')}" placeholder="https://www.youtube.com/embed/..."></div>
+          <div class="field full"><label>VIP Header Logo URL (ঐচ্ছিক)</label><input id="vvStLogo" value="${esc(st.vipLogoUrl || '')}" placeholder="https://..."></div>
+        </div>
+        <button class="btn" style="margin-top:14px" onclick="vvSaveSettings()">💾 Save VIP Settings</button>
+      </div>`;
+  }
+
+  return `
+    ${viewHead('🎬','VIP Viral Video','ভিডিও, ক্যাটাগরি, কমেন্ট, লিংক ও টপ লিস্ট',
+      `<span class="pill-stat">${vids.length} Videos</span>
+       <span class="pill-stat info">${cms.length} Comments</span>
+       <span class="pill-stat warn">❤️ ${totalLikes} Likes</span>`
+    )}
+    <div class="vv-tabs">
+      ${tabs.map(t=>`<button class="vv-tab ${VV_TAB===t[0]?'on':''}" onclick="vvTab('${t[0]}')">${t[1]}${t[2]?`<span class="vv-tbdg">${t[2]}</span>`:''}</button>`).join('')}
+    </div>
+    ${body}
+  `;
+}
+
+function vvCommentsHtml(){
+  const q = ($('vvCmSearch')?.value || '').toLowerCase();
+  const cLikes = vvComputeCLikes();
+  let list = cache.vipComments || [];
+  if (VV_CM_FILTER === 'no-reply') list = list.filter(c => !c.admin_reply);
+  else if (VV_CM_FILTER === 'replied') list = list.filter(c => !!c.admin_reply);
+  else if (VV_CM_FILTER === 'pinned') list = list.filter(c => !!c.pinned);
+  if (q) list = list.filter(c => (c.text||'').toLowerCase().includes(q) || (c.user_name||'').toLowerCase().includes(q) || (c.username||'').toLowerCase().includes(q));
+  if (!list.length) return '<div class="empty"><span class="em">💬</span>কোনো কমেন্ট নেই</div>';
+  return list.map(c => {
+    const v = (cache.vipVideos || []).find(x => x.id === c.videoId);
+    const ini = esc((c.user_name||'U').charAt(0).toUpperCase());
+    const cl = cLikes[c.id]?.count || 0;
+    return `<div class="vv-ccard ${c.pinned?'pin':''}">
+      <div class="vv-chd">
+        <div class="vv-cav">${c.photo_url?`<img src="${esc(c.photo_url)}" onerror="this.style.display='none';this.parentNode.textContent='${ini}'">`:ini}</div>
+        <div class="vv-cmeta">
+          <div class="vv-cname">${esc(c.user_name||'User')}${c.is_owner?'<span class="chip amber">👑 OWNER</span>':''}${c.pinned?'<span class="chip amber">📌 PINNED</span>':''}</div>
+          <div class="vv-ctime">${vvAgo(+c.created_at||tsMs(c.ts))}${c.username?' • @'+esc(c.username):''}</div>
+        </div>
+      </div>
+      <div class="vv-vref">${v&&v.image_url?`<img src="${esc(v.image_url)}" onerror="this.style.display='none'">`:''}🎬 ${esc(v?v.name:'Unknown Video')}</div>
+      <div class="vv-ctext">${esc(c.text||'')}</div>
+      <div style="font-size:11.5px;color:var(--mute);font-weight:700">❤️ ${cl} likes</div>
+      ${c.admin_reply?`<div class="vv-reply"><b>👑 Admin Reply:</b> ${esc(c.admin_reply)}</div>`:''}
+      <div class="vv-cacts">
+        <button class="btn sm blue" onclick="vvOpenReply('${esc(c.id)}')">↩ ${c.admin_reply?'Edit Reply':'Reply'}</button>
+        <button class="btn sm purple" onclick="vvOpenEditCm('${esc(c.id)}')">✏️ Edit</button>
+        <button class="btn sm amber" onclick="vvTogglePin('${esc(c.id)}',${!c.pinned})">📌 ${c.pinned?'Unpin':'Pin'}</button>
+        <button class="btn sm ghost" onclick="vvOpenLikeDetails('${esc(c.id)}')">❤️ Likes</button>
+        <button class="btn sm red" onclick="vvDel('vipComments','${esc(c.id)}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function vvSetCmFilter(f, btn){
+  VV_CM_FILTER = f;
+  document.querySelectorAll('#vvCmTabs .vv-tab').forEach(x => x.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  vvRenderComments();
+}
+function vvRenderComments(){ const e = $('vvCmBox'); if (e) e.innerHTML = vvCommentsHtml(); }
+function vvUsersHtml(){
+  const q = ($('vvUserSearch')?.value || '').toLowerCase();
+  const list = vvComputeUsers().filter(u => !q || (u.name||'').toLowerCase().includes(q) || (u.username||'').toLowerCase().includes(q))
+    .sort((a,b)=>(b.likes+b.comments+b.clikes)-(a.likes+a.comments+a.clikes));
+  if (!list.length) return '<div class="empty">কোনো ইউজার নেই</div>';
+  return list.map(u => {
+    const ini = esc((u.name||'U').charAt(0).toUpperCase());
+    return `<div class="vv-ucard">
+      <div class="vv-cav" style="width:46px;height:46px">${u.photo?`<img src="${esc(u.photo)}" onerror="this.style.display='none';this.parentNode.textContent='${ini}'">`:ini}</div>
+      <div style="flex:1;min-width:0">
+        <b>${esc(u.name||'User')}</b>
+        <div class="vv-ctime">${u.username?'@'+esc(u.username):'ID: '+esc(u.uid)}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <span class="chip pink">❤️ ${u.likes}</span>
+          <span class="chip blue">💬 ${u.comments}</span>
+          <span class="chip purple">👍 ${u.clikes}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function vvRenderUsers(){ const e = $('vvUserBox'); if (e) e.innerHTML = vvUsersHtml(); }
+
+async function vvUploadVideo(){
+  const name = $('vvTitle').value.trim(), image_url = $('vvImg').value.trim(), download_link = $('vvLink').value.trim();
+  const category = $('vvCat').value || 'all', ad_watches_required = Math.max(1, parseInt($('vvReq').value, 10) || 1), premium = $('vvPrem').checked;
+  if (!name || !image_url || !download_link) return toast('সব ফিল্ড পূরণ করুন', 'err');
+  try{
+    await addDoc('vipVideos', { name, image_url, download_link, category, ad_watches_required, premium, view_count: 0, active: true, created_at: Date.now() });
+    toast('✅ VIP ভিডিও যোগ হয়েছে!');
+    await refreshAll(); go('vipvideo');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+async function vvToggleVideo(id, active){
+  try{ await updateDoc('vipVideos', id, { active }); await refreshAll(); go('vipvideo'); }
+  catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+function vvOpenEditVideo(id){
+  const v = (cache.vipVideos || []).find(x => x.id === id); if (!v) return;
+  VV_EDIT_VID = id;
+  $('vvEVTitle').value = v.name || ''; $('vvEVImg').value = v.image_url || ''; $('vvEVLink').value = v.download_link || '';
+  $('vvEVReq').value = v.ad_watches_required || 1; $('vvEVPrem').checked = !!v.premium;
+  const sel = $('vvEVCat');
+  sel.innerHTML = `<option value="all">All</option>` + (cache.vipFilters || []).map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('');
+  sel.value = v.category || 'all';
+  $('vvEditVideoModal').classList.add('show');
+}
+async function vvSubmitEditVideo(){
+  if (!VV_EDIT_VID) return;
+  const name = $('vvEVTitle').value.trim(), image_url = $('vvEVImg').value.trim(), download_link = $('vvEVLink').value.trim();
+  const category = $('vvEVCat').value || 'all', ad_watches_required = Math.max(1, parseInt($('vvEVReq').value, 10) || 1), premium = $('vvEVPrem').checked;
+  if (!name || !image_url || !download_link) return toast('সব ফিল্ড পূরণ করুন', 'err');
+  try{
+    await updateDoc('vipVideos', VV_EDIT_VID, { name, image_url, download_link, category, ad_watches_required, premium });
+    $('vvEditVideoModal').classList.remove('show'); VV_EDIT_VID = null;
+    toast('✅ ভিডিও আপডেট হয়েছে!'); await refreshAll(); go('vipvideo');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+function vvOpenReply(cid){
+  const c = (cache.vipComments || []).find(x => x.id === cid); if (!c) return;
+  VV_REPLY_CID = cid; $('vvReplyTxt').value = c.admin_reply || '';
+  $('vvReplyModal').classList.add('show');
+}
+async function vvSubmitReply(){
+  if (!VV_REPLY_CID) return;
+  const txt = $('vvReplyTxt').value.trim();
+  if (!txt) return toast('রিপ্লাই লিখুন', 'err');
+  try{
+    await updateDoc('vipComments', VV_REPLY_CID, { admin_reply: txt, admin_reply_at: Date.now() });
+    $('vvReplyModal').classList.remove('show'); VV_REPLY_CID = null;
+    toast('✅ রিপ্লাই পাঠানো হয়েছে!'); await refreshAll(); go('vipvideo');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+function vvOpenEditCm(cid){
+  const c = (cache.vipComments || []).find(x => x.id === cid); if (!c) return;
+  VV_EDIT_CID = cid; $('vvEditCmTxt').value = c.text || '';
+  $('vvEditCommentModal').classList.add('show');
+}
+async function vvSubmitEditCm(){
+  if (!VV_EDIT_CID) return;
+  const txt = $('vvEditCmTxt').value.trim();
+  if (!txt) return toast('কমেন্ট লিখুন', 'err');
+  try{
+    await updateDoc('vipComments', VV_EDIT_CID, { text: txt, edited_at: Date.now() });
+    $('vvEditCommentModal').classList.remove('show'); VV_EDIT_CID = null;
+    toast('✅ কমেন্ট এডিট হয়েছে!'); await refreshAll(); go('vipvideo');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+async function vvTogglePin(cid, pinned){
+  try{ await updateDoc('vipComments', cid, { pinned }); toast(pinned?'📌 পিন হয়েছে!':'📌 আনপিন হয়েছে!'); await refreshAll(); go('vipvideo'); }
+  catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+function vvOpenLikeDetails(cid){
+  const users = (cache.vipCommentLikes || []).filter(x => x.commentId === cid);
+  let h = `<p style="margin-bottom:10px"><b>মোট কমেন্ট লাইক:</b> ${users.length} জন</p>`;
+  h += users.length ? users.map(u => `<div class="vv-luser"><div class="vv-cav" style="width:32px;height:32px;font-size:12px">U</div><div><b>UID: ${esc(u.uid||'—')}</b></div></div>`).join('') : '<p class="muted">কেউ লাইক করেনি</p>';
+  $('vvLikeContent').innerHTML = h;
+  $('vvLikeModal').classList.add('show');
+}
+async function vvAddCat(){
+  const id = $('vvCatId').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,''), name = $('vvCatName').value.trim();
+  if (!id || !name) return toast('সঠিক ID ও Name দিন', 'err');
+  try{
+    await db.collection('vipFilters').doc(id).set({ name, order: Date.now(), active: true, ts: TS() });
+    toast('✅ ক্যাটাগরি যোগ হয়েছে!'); await refreshAll(); go('vipvideo');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+async function vvAddLink(){
+  const title = $('vvLTitle').value.trim(), url = $('vvLUrl').value.trim();
+  if (!title || !url) return toast('Title ও URL দিন', 'err');
+  try{
+    await addDoc('vipLinks', { title, url, order: Date.now(), active: true });
+    toast('✅ লিংক যোগ হয়েছে!'); await refreshAll(); go('vipvideo');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+async function vvSaveSettings(){
+  const vipDailyLimit = Math.max(1, parseInt($('vvStLim').value, 10) || 20);
+  const vipTutorialUrl = $('vvStTut').value.trim();
+  const vipLogoUrl = $('vvStLogo').value.trim();
+  try{
+    await db.collection('settings').doc('app').set({ vipDailyLimit, vipTutorialUrl, vipLogoUrl }, { merge: true });
+    toast('✅ VIP সেটিংস সেভ হয়েছে!');
+  }catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+async function vvDel(c, id){
+  if (!await confirmDialog('Delete Item?', 'নিশ্চিতভাবে ডিলিট করবেন?', '🗑 Delete')) return;
+  try{ await delDoc(c, id); toast('✅ ডিলিট হয়েছে'); await refreshAll(); go('vipvideo'); }
+  catch(e){ toast('ব্যর্থ: ' + e.message, 'err'); }
+}
+['vvReplyModal','vvEditCommentModal','vvEditVideoModal','vvLikeModal'].forEach(id => {
+  const el = $(id); if (el) el.addEventListener('click', e => { if (e.target.id === id) el.classList.remove('show'); });
+});
 </script>
 <script type="text/plain" id="rulesTxt">
 rules_version = '2';
@@ -2743,6 +3295,30 @@ service cloud.firestore {
     match /faq/{id}           { allow read: if signedIn(); allow write: if isAdmin(); }
     match /settings/{id}      { allow read: if signedIn(); allow write: if isAdmin(); }
     match /promos/{id}        { allow read: if signedIn(); allow write: if isAdmin(); }
+
+    match /vipVideos/{id} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['view_count']));
+    }
+    match /vipFilters/{id}      { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /vipLinks/{id}        { allow read: if signedIn(); allow write: if isAdmin(); }
+    match /vipVideoLikes/{id} {
+      allow read: if signedIn();
+      allow create: if mine() && id == request.resource.data.videoId + "_" + request.auth.uid;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    match /vipComments/{id} {
+      allow read: if signedIn();
+      allow create: if mine();
+      allow update: if isAdmin();
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    match /vipCommentLikes/{id} {
+      allow read: if signedIn();
+      allow create: if mine() && id == request.resource.data.commentId + "_" + request.auth.uid;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
 
     match /users/{uid} {
       allow read: if signedIn();
