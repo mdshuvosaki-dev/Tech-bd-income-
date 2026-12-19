@@ -780,10 +780,12 @@ async function publishLeaderboard(silent){
   LBX.busy = false;
   if (btn && !silent){ btn.disabled = false; btn.textContent = '🏆 Refresh Leaderboard'; }
 }
+/* পাইথন বট চালু থাকলে লিডারবোর্ড বটই বানায় (৩ ঘন্টায় একবার) — পেজ বারবার পুরো ডাটা পড়ে কোটা শেষ করবে না */
+const lbSkip = () => TGE.py && TGE.pyOk !== false;
 function startLbAuto(){
   if (LBX.iv) return;
-  publishLeaderboard(true);
-  LBX.iv = setInterval(() => publishLeaderboard(true), 5 * 60 * 1000);
+  setTimeout(() => { if (!lbSkip()) publishLeaderboard(true); }, 8000); /* বট চালু কিনা জানার জন্য একটু অপেক্ষা */
+  LBX.iv = setInterval(() => { if (!lbSkip()) publishLeaderboard(true); }, 3 * 60 * 60 * 1000);
 }
 const tgOf = async uid => { const d = await db.collection('tgLinks').doc(String(uid)).get(); return d.exists ? d.data() : null; };
 
@@ -818,9 +820,9 @@ async function tgStart(){
   TGE.unsub.push(db.collection('tgReq').onSnapshot(
     s => s.docChanges().forEach(ch => { if (gen === TGE.gen && ch.type !== 'removed') tgLinkReq(ch.doc).catch(e => tgLog('❌ link: ' + e.message)); }),
     e => tgLog('link listener: ' + e.message)));
-  publishLeaderboard(true).catch(() => {});
+  setTimeout(() => { if (!lbSkip()) publishLeaderboard(true).catch(() => {}); }, 8000);
   TGE.lbIv && clearInterval(TGE.lbIv);
-  TGE.lbIv = setInterval(() => { if (gen === TGE.gen) publishLeaderboard(true).catch(() => {}); }, 15 * 60 * 1000);
+  TGE.lbIv = setInterval(() => { if (gen === TGE.gen && !lbSkip()) publishLeaderboard(true).catch(() => {}); }, 3 * 60 * 60 * 1000);
   tgPoll(gen);
 }
 async function tgPoll(gen){
