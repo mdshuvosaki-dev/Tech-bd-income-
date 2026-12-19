@@ -729,7 +729,7 @@ function tgLog(m){ TGE.log.unshift(new Date().toLocaleTimeString() + '  ' + m); 
 function setTgBadge(){
   let b = $('tgBadge');
   if (!b){ b = document.createElement('div'); b.id = 'tgBadge'; b.onclick = () => go('settings'); b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:50;padding:7px 12px;border-radius:20px;font:700 12px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)'; document.body.appendChild(b); }
-  if (TGE.py && TGE.tok){ b.textContent = TGE.pyOk === false ? '🐍 bot.py সাড়া দিচ্ছে না' : '🐍 bot.py ২৪/৭'; b.style.background = TGE.pyOk === false ? '#dc2626' : '#16a34a'; b.style.color = '#fff'; return; }
+  if (TGE.py && TGE.tok){ b.textContent = TGE.pyOk === false ? (TGE.on ? '🟠 bot.py বন্ধ — পেজ-বট চলছে (পেজ খোলা রাখুন)' : '🐍 bot.py সাড়া দিচ্ছে না') : '🐍 bot.py ২৪/৭'; b.style.background = TGE.pyOk === false ? (TGE.on ? '#d97706' : '#dc2626') : '#16a34a'; b.style.color = '#fff'; return; }
   b.textContent = TGE.on ? '🤖 Bot ON — পেজ খোলা রাখুন' : (TGE.tok ? '🤖 Bot OFF' : '🤖 Bot: Token দিন');
   b.style.background = TGE.on ? '#16a34a' : '#dc2626'; b.style.color = '#fff';
 }
@@ -793,7 +793,13 @@ async function tgBoot(){
     TGE.cfg = c; TGE.tok = c.token || ''; TGE.chan = c.channelId || TGE.chan; TGE.uname = c.botUsername || TGE.uname; TGE.py = c.pyMode === true; TGE.proof = c.proofChannel || '';
   }catch(e){ tgLog('config load failed: ' + e.message); }
   if (TGE.pyIv){ clearInterval(TGE.pyIv); TGE.pyIv = null; }
-  if (TGE.tok && TGE.py){ tgStop(); pyWatch(); tgLog('🐍 bot.py Mode চালু — বট এখন bot.py দিয়ে চলছে (এই পেজ বন্ধ থাকলেও)'); return; }
+  if (TGE.tok && TGE.py){
+    await pyPoll();
+    pyWatch();
+    if (TGE.pyOk){ tgStop(); tgLog('🐍 bot.py Mode চালু — বট এখন bot.py দিয়ে চলছে (এই পেজ বন্ধ থাকলেও)'); return; }
+    tgLog('⚠ bot.py সাড়া দিচ্ছে না — তাই এই পেজই বট চালাচ্ছে (Withdraw/Refer মেসেজ যাবে, পেজ খোলা রাখুন)');
+    tgStart(); return;
+  }
   if (TGE.tok) tgStart(); else setTgBadge();
 }
 function tgStop(){ TGE.gen++; TGE.on = false; TGE.unsub.forEach(f => { try{ f(); }catch(e){} }); TGE.unsub = []; if (TGE.lbIv) clearInterval(TGE.lbIv); setTgBadge(); }
@@ -968,6 +974,11 @@ async function pyPoll(){
     const d = await db.collection('private').doc('botStatus').get(), x = d.exists ? d.data() : {}, t = x.ts ? tsMs(x.ts) : 0;
     TGE.pyAt = t; TGE.pyOk = t > 0 && Date.now() - t < 120000 && x.state === 'running' && x.engine === 'bot.py'; TGE.pyVer = x.version || ''; TGE.pyHost = x.host || '';
   }catch(e){ TGE.pyOk = false; }
+  /* bot.py বন্ধ হলে পেজ-বট নিজে চালু হয়; bot.py ফিরে এলে পেজ-বট থামে (দুটো একসাথে getUpdates করলে সংঘর্ষ হয়) */
+  if (TGE.py && TGE.tok){
+    if (!TGE.pyOk && !TGE.on){ tgLog('⚠ bot.py সাড়া দিচ্ছে না — পেজ-বট চালু হচ্ছে'); tgStart(); }
+    else if (TGE.pyOk && TGE.on){ tgLog('🐍 bot.py ফিরে এসেছে — পেজ-বট বন্ধ'); tgStop(); }
+  }
   setTgBadge(); const e = $('pyStatus'); if (e) e.innerHTML = pyHtml();
 }
 function pyWatch(){ if (TGE.pyIv) clearInterval(TGE.pyIv); TGE.pyOk = undefined; setTgBadge(); pyPoll(); TGE.pyIv = setInterval(pyPoll, 60000); }
@@ -3204,6 +3215,15 @@ async function vvSweepMsgs(){
 setInterval(vvSweepMsgs, 5 * 60 * 1000); setTimeout(vvSweepMsgs, 15000);
 async function vvNotifyBot(name, image_url, vid){
   if (!TGE.tok) return toast('⚠ ভিডিও যোগ হয়েছে, কিন্তু Bot Token নেই (Settings এ দিন) তাই বটে মেসেজ যায়নি', 'err');
+  /* পাইথন ওয়ার্কার চালু থাকলে কাজটা ওকে দেওয়া হয় (পেজ বন্ধ করলেও চলবে); না থাকলে পেজ নিজেই পাঠায় */
+  try{
+    const w = await db.collection('private').doc('botStatus').get();
+    const alive = w.exists && w.data().state === 'running' && w.data().engine === 'bot.py' && w.data().ts && (Date.now() - tsMs(w.data().ts) < 150000);
+    if (alive){
+      await addDoc('videoJobs', { name, image_url, vid, howto: VV_HOWTO_URL, ttlHours: VV_MSG_TTL_HOURS, status: 'queued', by: auth.currentUser?.email || '' });
+      return toast('🐍 পাইথন ওয়ার্কারে পাঠানো হয়েছে — পেজ বন্ধ করলেও সবার ইনবক্সে যাবে');
+    }
+  }catch(e){ console.warn('worker check:', e.message); }
   try{
     const st = (await db.collection('settings').doc('app').get()).data() || {};
     const un = String(TGE.uname || '').replace(/^@/, '');
@@ -3400,6 +3420,7 @@ service cloud.firestore {
     match /botUsers/{id}   { allow read, write: if isAdmin(); }
     match /broadcasts/{id} { allow read, write: if isAdmin(); }
     match /botMsgs/{id}    { allow read, write: if isAdmin(); }
+    match /videoJobs/{id}  { allow read, write: if isAdmin(); }
     match /joinReq/{id} {
       allow create, update: if signedIn() && request.auth.uid == id
                             && request.resource.data.keys().hasOnly(['initData','nonce','ts'])
